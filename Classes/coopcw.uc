@@ -23,6 +23,10 @@ var UWindowCheckbox baddiecheck;
 var UWindowEditControl WebAdminUsernameEdit;
 var UWindowEditControl WebAdminPasswordEdit;
 var UWindowEditControl ListenPortEdit;
+var localized string CoopAllowMonsterSpectating;
+var localized string CoopSecretMessage;
+var localized string CoopSecretMessageContent;
+
 //create window
 function Created()
 {
@@ -96,7 +100,7 @@ pagebase = coopbase(GetParent(class'oldskool.coopbase'));
     MaxSpectatorsEdit.SetValue(string(Class'oldskool.coopgame2'.Default.MaxSpectators));
 
 baddiecheck = UWindowCheckBox(CreateControl(class'UWindowCheckBox', Controlleft, ControlOffset, centerwidth*2, 1));
-  baddiecheck.SetText("Allow spectating of monsters");
+  baddiecheck.SetText(CoopAllowMonsterSpectating);
   baddiecheck.SetFont(F_Normal);
   baddiecheck.bChecked = class'Oldskool.coopgame2'.default.baddiespectate;
  ControlOffset += 25;
@@ -226,9 +230,12 @@ function FFChanged()
 }
 function RightClickTab()     // :D
 {
-MessageBox("Think about it!", "In case you haven't noticed, right clicking doesn't do anything in Uwindow's mode.\\nWell, at least in Epic's windows ;)", MB_OK, MR_OK, MR_OK);    //;p
+MessageBox(CoopSecretMessage, CoopSecretMessageContent, MB_OK, MR_OK, MR_OK);    //;p
 }
 
 defaultproperties
 {
+  CoopAllowMonsterSpectating="Allow Spectating of Monsters"
+  CoopSecretMessage="Think about it!"
+  CoopSecretMessageContent="In case you haven't noticed, right clicking doesn't do anything in UWindow mode.\\nWell, at least in Epic's windows. ;)"
 }

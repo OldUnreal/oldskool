@@ -5,6 +5,12 @@
 class OldSkoolPagesClientWindow expands UWindowDialogClientWindow;
 var UMenuPageControl Pages;
 var UWindowSmallCloseButton CloseButton;
+var localized string PageMutator;
+var localized string PageSinglePlayer;
+var localized string PageOptions;
+var localized string PageMusic;
+var localized string PageKeys;
+var localized string PageAbout;
 
 function Created() 
 {
@@ -16,12 +22,12 @@ function Created()
   Pages.AddPage("Music", class'oldskoolmusicClient');
   Pages.AddPage("Keys", class'OldSkoolCustomizeClientWindow');
   Pages.AddPage("About", class'OldSkoolAboutClient');*/
-  Pages.AddPage("Mutator", class'OldskoolScrollMain');
-  Pages.AddPage("Single Player", class'OldskoolScrollSP');
-  Pages.AddPage("Options", class'OldskoolScrollGOp');
-  Pages.AddPage("Music", class'OldskoolScrollMusic');
-  Pages.AddPage("Keys", class'OldSkoolScrollKeys');
-  Pages.AddPage("About", class'OldskoolScrollAbout');
+  Pages.AddPage(PageMutator, class'OldskoolScrollMain');
+  Pages.AddPage(PageSinglePlayer, class'OldskoolScrollSP');
+  Pages.AddPage(PageOptions, class'OldskoolScrollGOp');
+  Pages.AddPage(PageMusic, class'OldskoolScrollMusic');
+  Pages.AddPage(PageKeys, class'OldSkoolScrollKeys');
+  Pages.AddPage(PageAbout, class'OldskoolScrollAbout');
 
   CloseButton = UWindowSmallCloseButton(CreateControl(class'UWindowSmallCloseButton', WinWidth-56, WinHeight-24, 48, 16));
   Super.Created();
@@ -50,4 +56,10 @@ function GetDesiredDimensions(out float W, out float H)
 
 defaultproperties
 {
+  PageMutator="Mutator"
+  PageSinglePlayer="Single Player"
+  PageOptions="Options"
+  PageMusic="Music"
+  PageKeys="Keys"
+  PageAbout="About"
 }
