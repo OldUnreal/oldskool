@@ -6,6 +6,13 @@
 
 class oldskoolHUDConfig expands UMenuHUDConfigCW;
 var uwindowcheckbox realicons, showtalktex, fragiconsp;
+var localized string HUDShowPortrait;
+var localized string HUDShowPortraitHelp;
+var localized string HUDShowRealCTFSkulls;
+var localized string HUDShowRealCTFSkullsHelp;
+var localized string HUDShowFragCount;
+var localized string HUDShowFragCountHelp;
+
 function Created()
 {
   local int ControlWidth, ControlLeft, ControlRight, controloffset;
@@ -44,24 +51,24 @@ function Created()
   controloffset+=25;
   //talktexture
   showtalktex = UWindowCheckBox(CreateControl(class'UWindowCheckBox', CenterPos, controloffset, centerwidth, 1));
-showtalktex.SetText("Show talktexture");
-showtalktex.SethelpText("If checked, the talktexture of players will appear in the HUD, when messages are sent.");
+showtalktex.SetText(HUDShowPortrait);
+showtalktex.SethelpText(HUDShowPortraitHelp);
 showtalktex.SetFont(F_Normal);
 showtalktex.bChecked = oldskoolbasehud(Root.Console.ViewPort.Actor.myHUD).showtalkface;
 controloffset+=25;
 
 //Real-CTF icons
 realicons = UWindowCheckBox(CreateControl(class'UWindowCheckBox', CenterPos, controloffset, centerwidth, 1));
-realicons.SetText("Use Real CTF skulls");
-realicons.SethelpText("If checked, the skulls from the Unreal Mod, 'Real CTF', will be used.");
+realicons.SetText(HUDShowRealCTFSkulls);
+realicons.SethelpText(HUDShowRealCTFSkullsHelp);
 realicons.SetFont(F_Normal);
 realicons.bChecked = oldskoolbasehud(Root.Console.ViewPort.Actor.myHUD).realicons;
 controloffset+=25;
 
 //frag in SP....
 fragiconsp = UWindowCheckBox(CreateControl(class'UWindowCheckBox', CenterPos, controloffset, centerwidth, 1));
-fragiconsp.SetText("Show Frag count");
-fragiconsp.SethelpText("Do you want the frag count to display on the HUD in Single Player and co-op?");
+fragiconsp.SetText(HUDShowFragCount);
+fragiconsp.SethelpText(HUDShowFragCountHelp);
 fragiconsp.SetFont(F_Normal);
 fragiconsp.bChecked = oldskoolbasehud(Root.Console.ViewPort.Actor.myHUD).showfrag;
 if (!Root.Console.ViewPort.Actor.myHUD.Isa('oldskoolhud'))
@@ -175,4 +182,10 @@ function CrosshairChanged()  //ol crosshair stuff.....
 
 defaultproperties
 {
+  HUDShowPortrait="Show Portrait"
+  HUDShowPortraitHelp="If checked, the portrait of players will appear in the HUD, when messages are sent."
+  HUDShowRealCTFSkulls="Use Real CTF skulls"
+  HUDShowRealCTFSkullsHelp="If checked, the skulls from the Unreal Mod RealCTF will be used."
+  HUDShowFragCount="Show Frag Count"
+  HUDShowFragCountHelp="If checked, displays the frag count on the HUD in Single Player and Coop."
 }
